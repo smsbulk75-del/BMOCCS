@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>BMOCCS | Bangalore Motor Owners Consumers Co-Operative Society Ltd.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        /* header */
+        .site-header {
+            background: #ffffff;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(2px);
+            background: rgba(255, 255, 255, 0.97);
+        }
+
+        .nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            gap: 1rem;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            color: #1e3a5f;
+        }
+        .logo .tag {
+            font-size: 0.7rem;
+            color: #5a6e7c;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #2c4b6e;
+            transition: 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #e67e22;
+            border-bottom: 2px solid #e67e22;
+            padding-bottom: 4px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #1e5a7d;
+            color: white;
+            padding: 10px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #1e5a7d;
+            color: #1e5a7d;
+        }
+        .btn-outline:hover {
+            background: #1e5a7d;
+            color: white;
+        }
+        .btn:hover {
+            background: #e67e22;
+            border-color: #e67e22;
+            transform: translateY(-2px);
+        }
+
+        /* hero */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2.5rem;
+            padding: 3rem 0 2rem;
+        }
+        .hero-content {
+            flex: 1.2;
+        }
+        .hero-badge {
+            background: #eef2f5;
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #e67e22;
+            margin-bottom: 1rem;
+        }
+        .hero-content h2 {
+            font-size: 2.6rem;
+            line-height: 1.2;
+            font-weight: 800;
+            color: #0f2b3f;
+            margin-bottom: 1rem;
+        }
+        .hero-content p {
+            font-size: 1rem;
+            color: #475569;
+            margin: 1rem 0 1.5rem;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin: 1rem 0;
+        }
+        .stat span {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #e67e22;
+            display: block;
+        }
+        .hero-image {
+            flex: 0.9;
+            background: #eef3f7;
+            border-radius: 48px;
+            padding: 1.8rem;
+            text-align: center;
+        }
+        .coop-icon {
+            font-size: 4.5rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 2rem 0 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: #e67e22;
+            margin-top: 6px;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            border: 1px solid #e2e8f0;
+            transition: 0.2s;
+        }
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #1e5a7d;
+        }
+        .values-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .value-tag {
+            background: #ecfdf5;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1f6e43;
+        }
+
+        .contact-block {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin: 1.5rem 0 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1.2rem;
+            border: 1px solid #e2edf2;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            background: #0f2b3f;
+            color: #cbd5e1;
+            padding: 2.5rem 0 1.2rem;
+            margin-top: 3rem;
+        }
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-col h4 {
+            color: #f3bc8c;
+            margin-bottom: 1rem;
+        }
+        .footer-col a {
+            color: #cbdae9;
+            text-decoration: none;
+            display: block;
+            margin: 0.5rem 0;
+        }
+        .copyright {
+            border-top: 1px solid #2c4b6e;
+            padding-top: 1.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        .page-card {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            border: 1px solid #e4eef4;
+        }
+        .legal-content h3 {
+            margin: 1.5rem 0 0.5rem;
+            color: #e67e22;
+        }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 500px;
+        }
+        input, textarea {
+            padding: 12px 16px;
+            border: 1px solid #cddfe7;
+            border-radius: 32px;
+            font-family: inherit;
+            background: #ffffff;
+        }
+        .back-home {
+            margin-top: 1.5rem;
+        }
+        @media (max-width: 720px) {
+            .hero-content h2 { font-size: 1.9rem; }
+            .nav-links { gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-bar">
+            <div class="logo">
+                <h1>BMOCCS</h1>
+                <div class="tag">Bangalore Motor Owners Consumers Co-Operative Society Ltd.</div>
+            </div>
+            <div class="nav-links">
+                <a href="#" data-page="home" class="active">Home</a>
+                <a href="#" data-page="contact">Contact</a>
+                <a href="#" data-page="privacy">Privacy Policy</a>
+                <a href="#" data-page="terms">Terms & Conditions</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="container">
+        <!-- HOME PAGE -->
+        <div id="home-page">
+            <div class="hero">
+                <div class="hero-content">
+                    <div class="hero-badge">🏛️ Since 1995 | Trusted Co-operative Society</div>
+                    <h2>Empowering Vehicle Owners & Consumers</h2>
+                    <p>The Bangalore Motor Owners Consumers Co-Operative Society Limited (BMOCCS) is dedicated to serving vehicle owners through quality products, consumer benefits, and community-driven initiatives. Built on trust, transparency, and mutual growth.</p>
+                    <div class="hero-stats">
+                        <div class="stat"><span>25+</span> Years of Service</div>
+                        <div class="stat"><span>10k+</span> Active Members</div>
+                        <div class="stat"><span>⭐ 4.9</span> Member Trust</div>
+                    </div>
+                    <a href="#" data-page="contact" class="btn" id="heroContactBtn">📞 Become a Member →</a>
+                </div>
+                <div class="hero-image">
+                    <div class="coop-icon">🚗🤝🏦</div>
+                    <p style="margin-top: 12px; font-weight: 500;">Cooperation for Welfare</p>
+                </div>
+            </div>
+
+            <!-- Mission & Vision -->
+            <div class="mission-vision">
+                <div class="card">
+                    <h3>📌 Our Mission</h3>
+                    <p>To provide reliable, member-focused services that enhance the welfare, convenience, and financial well-being of vehicle owners and consumers.</p>
+                </div>
+                <div class="card">
+                    <h3>🔭 Our Vision</h3>
+                    <p>To be a leading cooperative society recognized for excellence, trust, innovation, and sustainable growth while creating lasting value for all members.</p>
+                </div>
+            </div>
+
+            <!-- Core principles -->
+            <div>
+                <h2 class="section-title">Co-operative Values</h2>
+                <div class="values-list">
+                    <span class="value-tag">🔹 Transparency</span>
+                    <span class="value-tag">🔹 Reliability</span>
+                    <span class="value-tag">🔹 Member Engagement</span>
+                    <span class="value-tag">🔹 Mutual Growth</span>
+                    <span class="value-tag">🔹 Consumer Benefits</span>
+                    <span class="value-tag">🔹 Community First</span>
+                </div>
+            </div>
+
+            <!-- About BMOCCS in detail -->
+            <div class="card" style="margin: 2rem 0;">
+                <h3>✨ About BMOCCS</h3>
+                <p style="margin-top: 0.5rem;">The Bangalore Motor Owners Consumers Co-Operative Society Limited (BMOCCS) is a trusted co-operative society established with the vision of promoting the welfare of its members. We provide a range of services designed to support motorists through quality products, consumer benefits, and community-driven initiatives. Over the years, BMOCCS has earned the confidence of its members by upholding cooperative principles and continuously adapting to the evolving needs of the automotive community. Through our dedicated approach, we remain committed to empowering vehicle owners and contributing to the welfare of consumers across the region.</p>
+            </div>
+
+            <!-- Address & contact info block -->
+            <div class="contact-block">
+                <div class="contact-item">📍 <strong>Address:</strong> No. 36, Pampamahakavi Road, Chamarajpet, Bengaluru, Karnataka – 560018</div>
+                <div class="contact-item">📞 <strong>Phone:</strong> <a href="tel:+919738384284" style="color:#e67e22;">9738384284</a></div>
+                <div class="contact-item">✉️ <strong>Email:</strong> <a href="mailto:bmoccsho@gmail.com" style="color:#e67e22;">bmoccsho@gmail.com</a></div>
+            </div>
+
+            <!-- extra trust note -->
+            <div style="background: #eef6fc; border-radius: 32px; padding: 1rem 1.8rem; text-align:center; margin-bottom: 1rem;">
+                <p>🏆 <strong>Member-first cooperative</strong> — Join BMOCCS and experience the benefits of collective strength & transparent governance.</p>
+            </div>
+        </div>
+
+        <!-- CONTACT PAGE -->
+        <div id="contact-page" style="display: none;">
+            <div class="page-card">
+                <h2>📞 Contact BMOCCS</h2>
+                <p style="margin-bottom: 1.2rem;">We welcome your queries regarding membership, services, cooperatives, and consumer benefits. Our team will respond promptly.</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 2rem;">
+                    <div style="flex: 1;">
+                        <h3>🏢 Registered Office</h3>
+                        <p><strong>The Bangalore Motor Owners Consumers Co-Operative Society Ltd.</strong><br>No. 36, Pampamahakavi Road, Chamarajpet,<br>Bengaluru, Karnataka – 560018</p>
+                        <h3>📞 Phone / Helpline</h3>
+                        <p><a href="tel:+919738384284">+91 97383 84284</a> (Office hours: 10 AM – 5 PM, Mon-Sat)</p>
+                        <h3>✉️ Email</h3>
+                        <p><a href="mailto:bmoccsho@gmail.com">bmoccsho@gmail.com</a></p>
+                        <h3>🕒 Office Timings</h3>
+                        <p>Monday to Friday: 10:00 AM – 5:00 PM<br>Saturday: 10:00 AM – 2:00 PM<br>Sunday & Public Holidays: Closed</p>
+                        <h3>📄 Services Available</h3>
+                        <p>Membership registration, consumer grievance support, co-operative schemes, vehicle-related benefits & welfare activities.</p>
+                    </div>
+                    <div style="flex: 1;">
+                        <h3>Send an Enquiry</h3>
+                        <form class="contact-form" id="contactFormBMO">
+                            <input type="text" placeholder="Full name" id="fullName" required>
+                            <input type="email" placeholder="Email address" id="emailAddr" required>
+                            <input type="tel" placeholder="Phone number" id="phoneNum">
+                            <select id="inquiryType" style="padding: 12px; border-radius: 32px; border:1px solid #cddfe7;">
+                                <option>Membership inquiry</option>
+                                <option>Cooperative scheme details</option>
+                                <option>Consumer benefit query</option>
+                                <option>General support</option>
+                            </select>
+                            <textarea rows="3" placeholder="Your message..."></textarea>
+                            <button type="submit" class="btn">Submit →</button>
+                            <p style="font-size: 0.7rem;">We respect your privacy. Your details are safe with BMOCCS.</p>
+                        </form>
+                    </div>
+                </div>
+                <a href="#" data-page="home" class="back-home btn-outline btn">← Back to Home</a>
+            </div>
+        </div>
+
+        <!-- PRIVACY POLICY PAGE -->
+        <div id="privacy-page" style="display: none;">
+            <div class="page-card legal-content">
+                <h2>🔒 Privacy Policy – BMOCCS</h2>
+                <p><strong>Last Updated:</strong> 2026 | Bangalore Motor Owners Consumers Co-Operative Society Ltd.</p>
+                <p>Your privacy is paramount to us. This Privacy Policy explains how BMOCCS collects, uses, and protects the personal information of its members, visitors, and enquirers.</p>
+                <h3>1. Information Collection</h3>
+                <p>We collect personal data such as name, contact number, email address, vehicle details (if applicable), and address when you register for membership, contact us, or use our cooperative services.</p>
+                <h3>2. Use of Information</h3>
+                <p>To manage membership, provide consumer benefits, send important updates, respond to inquiries, and improve our services. We do not sell or rent member data to third parties.</p>
+                <h3>3. Data Protection</h3>
+                <p>We adopt industry-standard security measures to safeguard your information. Access is restricted to authorized personnel only.</p>
+                <h3>4. Sharing of Information</h3>
+                <p>We may share data with regulatory authorities if required by law (e.g., Cooperative Department, government bodies). No commercial sharing.</p>
+                <h3>5. Your Rights</h3>
+                <p>Members can request access, correction, or deletion of their data by writing to the Secretary, BMOCCS, at the registered address or email <strong>bmoccsho@gmail.com</strong>.</p>
+                <h3>6. Cookies & Tracking</h3>
+                <p>Our website uses only essential cookies. No third-party tracking scripts.</p>
+                <h3>7. Contact for Privacy Concerns</h3>
+                <p>BMOCCS, No.36 Pampamahakavi Road, Chamarajpet, Bengaluru - 560018. Email: bmoccsho@gmail.com</p>
+                <a href="#" data-page="home" class="back-home btn-outline btn">← Back to Home</a>
+            </div>
+        </div>
+
+        <!-- TERMS AND CONDITIONS PAGE -->
+        <div id="terms-page" style="display: none;">
+            <div class="page-card legal-content">
+                <h2>📜 Terms & Conditions – BMOCCS</h2>
+                <p><strong>Effective Date:</strong> 2026 | Bangalore Motor Owners Consumers Co-Operative Society Ltd.</p>
+                <h3>1. Membership Eligibility</h3>
+                <p>Any individual who is a vehicle owner or consumer residing in the operational area can apply for membership as per the Co-operative Societies Act. Membership approval is subject to board review.</p>
+                <h3>2. Services & Obligations</h3>
+                <p>BMOCCS offers consumer benefits, vehicle-related schemes, and welfare programs. Members must adhere to the society's byelaws. False information may lead to membership cancellation.</p>
+                <h3>3. Payments & Contributions</h3>
+                <p>Membership fees and other contributions are as decided by the General Body. All payments are non-refundable unless explicitly stated.</p>
+                <h3>4. Limitation of Liability</h3>
+                <p>The society is not liable for any third-party service failures or individual losses arising from unforeseen events. Our responsibility is limited to the provisions under the Karnataka Co-operative Societies Act.</p>
+                <h3>5. Amendments</h3>
+                <p>We reserve the right to update these Terms & Conditions at any time. Changes will be communicated through our office or website.</p>
+                <h3>6. Dispute Resolution</h3>
+                <p>Any disputes arising shall be resolved under the jurisdiction of courts in Bengaluru, Karnataka.</p>
+                <h3>7. Contact for Terms</h3>
+                <p>For clarifications, please contact the Society Secretary at BMOCCS office: No.36, Pampamahakavi Road, Chamarajpet, Bengaluru - 560018. Email: bmoccsho@gmail.com</p>
+                <a href="#" data-page="home" class="back-home btn-outline btn">← Back to Home</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>BMOCCS</h4>
+                    <p>Bangalore Motor Owners Consumers Co-Operative Society Ltd.<br>📍 Chamarajpet, Bengaluru</p>
+                    <p>Trust | Transparency | Mutual Growth</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <a href="#" data-page="home">Home</a>
+                    <a href="#" data-page="contact">Contact & Support</a>
+                    <a href="#" data-page="privacy">Privacy Policy</a>
+                    <a href="#" data-page="terms">Terms & Conditions</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Get in Touch</h4>
+                    <a href="tel:+919738384284">📞 9738384284</a>
+                    <a href="mailto:bmoccsho@gmail.com">✉️ bmoccsho@gmail.com</a>
+                    <p>No. 36, Pampamahakavi Road, Chamarajpet, Bengaluru - 560018</p>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2026 Bangalore Motor Owners Consumers Co-Operative Society Limited (BMOCCS) | All rights reserved. | Empowering vehicle owners & consumers.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page routing 
+        const pages = {
+            home: document.getElementById('home-page'),
+            contact: document.getElementById('contact-page'),
+            privacy: document.getElementById('privacy-page'),
+            terms: document.getElementById('terms-page')
+        };
+
+        function showPage(pageId) {
+            Object.values(pages).forEach(page => {
+                if (page) page.style.display = 'none';
+            });
+            if (pages[pageId]) pages[pageId].style.display = 'block';
+            else pages.home.style.display = 'block';
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                const linkPage = link.getAttribute('data-page');
+                if (linkPage === pageId) link.classList.add('active');
+                else link.classList.remove('active');
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Global click handler for data-page elements
+        document.addEventListener('click', (e) => {
+            const trigger = e.target.closest('[data-page]');
+            if (trigger && trigger.getAttribute('data-page')) {
+                e.preventDefault();
+                const page = trigger.getAttribute('data-page');
+                if (pages[page]) showPage(page);
+                else if (page === 'home') showPage('home');
+            }
+        });
+
+        // Contact form handling
+        const contactForm = document.getElementById('contactFormBMO');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('fullName')?.value || 'member';
+                alert(`✅ Thank you ${name}! BMOCCS will contact you shortly regarding your cooperative inquiry. Welcome to the BMOCCS family.`);
+                contactForm.reset();
+            });
+        }
+
+        const heroBtn = document.getElementById('heroContactBtn');
+        if (heroBtn) heroBtn.addEventListener('click', (e) => { e.preventDefault(); showPage('contact'); });
+
+        // initial load
+        showPage('home');
+    </script>
+</body>
+</html>
